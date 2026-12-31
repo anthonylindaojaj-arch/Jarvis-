@@ -41,6 +41,9 @@ select,textarea,.btn{width:100%;background:var(--pn);color:var(--tx);border:1px 
 .cal i{font-style:normal;color:var(--mu)}.cal div{padding:7px 0;border-radius:50%}
 .cal .k{background:var(--am);color:#000;font-weight:700}.cal .t{outline:1px solid var(--cy)}
 .scroll{overflow-x:auto}
+.acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.mini{background:none;color:var(--c2);border:1px solid var(--ln);border-radius:999px;padding:3px 12px;font:inherit;font-size:13px}
+.campo{width:100%;background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:10px;font:inherit}
+.row span{white-space:pre-wrap;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:no-preference){.ring circle.p{transition:stroke-dashoffset .6s}}
 </style></head><body>
 <header><h1>JARVIS ACADÉMICO 1.0</h1><p>Primero Ciencias B · Tercer trimestre</p></header>
@@ -52,23 +55,27 @@ const TABS=[["inicio","◎","Inicio"],["materias","▦","Materias"],["tareas","�
 const KEY=[["2027-01-05","Química: entrega de la actividad de configuración electrónica"],["2027-01-08","Fin del año lectivo"]];
 const PEND=["Filosofía: portafolio (único puntaje del trimestre), fecha por comunicar","Biología: recepción de actividades, fecha por comunicar","Emprendimiento y Gestión: portafolio en Classroom"];
 const T=[];Object.entries(D.asignaturas).forEach(([m,ts],a)=>ts.forEach((t,i)=>{if(!/Zoom/.test(t.tarea))T.push({id:a+"-"+i,m,...t})}));
-let done={},tab="inicio",filtro="Todas";
+let done={},tab="inicio",filtro="Todas",nueva=null,extra=[];
+try{extra=JSON.parse(localStorage.getItem("jv-extra")||"[]")}catch(e){}
+T.push(...extra);
 try{done=JSON.parse(localStorage.getItem("jv-done")||"{}")}catch(e){}
 try{document.getElementById("notas")}catch(e){}
+const fechas=()=>KEY.concat(extra.filter(t=>t.entrega&&!done[t.id]).map(t=>[t.entrega,t.m+": "+t.tarea.slice(0,80)])).sort((a,b)=>a[0].localeCompare(b[0]));
 const save=()=>{try{localStorage.setItem("jv-done",JSON.stringify(done))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=d=>{const[y,m,x]=d.split("-");return+x+"/"+ +m+"/"+y};
 function row(t){const n=[];if(t.entrega)n.push('<span class="chip w">Entrega: '+esc(/^\d{4}-/.test(t.entrega)?fmt(t.entrega):t.entrega)+"</span>");
-return '<label class="row'+(done[t.id]?" d":"")+'"><input type="checkbox" data-id="'+t.id+'"'+(done[t.id]?" checked":"")+'><div><span>'+esc(t.tarea)+'</span><br><span class="chip">'+esc(t.m)+"</span> "+n.join("")+(t.nota?'<div class="mu">'+esc(t.nota)+"</div>":"")+"</div></label>"}
+return '<label class="row'+(done[t.id]?" d":"")+'"><input type="checkbox" data-id="'+t.id+'"'+(done[t.id]?" checked":"")+'><div><span>'+esc(t.tarea)+'</span><br><span class="chip">'+esc(t.m)+"</span> "+n.join("")+(t.nota?'<div class="mu">'+esc(t.nota)+"</div>":"")+'<div class="acc"><button class="mini" data-help="'+t.id+'">Ayúdame</button>'+(t.id[0]=="x"?'<button class="mini" data-del="'+t.id+'">Borrar</button>':"")+"</div></div></label>"}
 function ring(){const h=T.filter(t=>done[t.id]).length,p=T.length?h/T.length:0,c=2*Math.PI*44;
 return '<svg width="110" height="110" viewBox="0 0 110 110" role="img" aria-label="'+h+" de "+T.length+' tareas hechas"><circle cx="55" cy="55" r="44" fill="none" stroke="var(--ln)" stroke-width="8"/><circle class="p" cx="55" cy="55" r="44" fill="none" stroke="var(--cy)" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+c*(1-p)+'" transform="rotate(-90 55 55)"/><text x="55" y="62" text-anchor="middle" fill="var(--cy)" font-size="22" font-weight="700">'+Math.round(p*100)+'%</text></svg>'}
 function cal(y,mo,name){const f=(new Date(y,mo,1).getDay()+6)%7,n=new Date(y,mo+1,0).getDate(),td=new Date();let h='<h2>'+name+'</h2><div class="cal">'+["L","M","M","J","V","S","D"].map(x=>"<i>"+x+"</i>").join("");
-for(let i=0;i<f;i++)h+="<div></div>";for(let d=1;d<=n;d++){const iso=y+"-"+String(mo+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),k=KEY.some(x=>x[0]==iso),t=td.getFullYear()==y&&td.getMonth()==mo&&td.getDate()==d;h+='<div class="'+(k?"k ":"")+(t?"t":"")+'">'+d+"</div>"}return h+"</div>"}
+for(let i=0;i<f;i++)h+="<div></div>";for(let d=1;d<=n;d++){const iso=y+"-"+String(mo+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),k=fechas().some(x=>x[0]==iso),t=td.getFullYear()==y&&td.getMonth()==mo&&td.getDate()==d;h+='<div class="'+(k?"k ":"")+(t?"t":"")+'">'+d+"</div>"}return h+"</div>"}
 const P1=["Explícame paso a paso cómo resolver esta tarea, sin darme la respuesta final. Quiero entenderla y hacerla yo. Tarea: [pega aquí]","Hazme un resumen simple de este tema y 5 preguntas para practicar: [tema]","Revisa mi respuesta y dime qué mejorar: [pega tu trabajo]"];
 const P2=["Lee este documento de mi profesor y dime qué actividades pide, con fechas y materia.","Compara mi respuesta con lo que pide la guía y señala qué falta.","Convierte estos apuntes en un esquema para estudiar."];
 const pr=(a,u,n)=>'<a class="btn" href="'+u+'" target="_blank" rel="noopener">Abrir '+n+"</a>"+a.map(p=>'<div class="box">'+esc(p)+'</div>').join("")+'<p class="mu">Mantén presionado el texto para copiarlo y pégalo en '+n+".</p>";
 const V={
-inicio(){const pen=T.filter(t=>!done[t.id]);return '<div class="box ring">'+ring()+'<div><div class="big">'+pen.length+'</div><div>tareas pendientes</div><div class="mu">de '+T.length+" del tercer trimestre</div></div></div><h2>Fechas clave</h2><div class='box'>"+KEY.map(k=>'<div class="row"><div><b>'+fmt(k[0])+"</b><br>"+esc(k[1])+"</div></div>").join("")+"</div><h2>Fecha por comunicar</h2><div class='box'>"+PEND.map(p=>'<div class="row"><div>'+esc(p)+"</div></div>").join("")+"</div><h2>Avisos</h2><div class='box mu'>"+D.avisos_generales.map(a=>"<p>"+esc(a)+"</p>").join("")+"</div>"},
+nueva(){return '<h2>Nueva tarea</h2><textarea id="tx" rows="7" aria-label="Tarea" placeholder="Pega aquí el mensaje">'+esc(nueva)+'</textarea><h2>Materia</h2><select id="mt" aria-label="Materia">'+Object.keys(D.asignaturas).map(m=>"<option"+(m=="Por confirmar materia"?" selected":"")+">"+esc(m)+"</option>").join("")+'</select><h2>Fecha de entrega (opcional)</h2><input type="date" id="fe" class="campo" aria-label="Fecha de entrega"><button class="btn" data-save>Guardar</button><button class="btn g" data-t="inicio">Cancelar</button>'},
+inicio(){const pen=T.filter(t=>!done[t.id]);return '<button class="btn" data-add>+ Pegar tarea</button><div class="box ring">'+ring()+'<div><div class="big">'+pen.length+'</div><div>tareas pendientes</div><div class="mu">de '+T.length+" del tercer trimestre</div></div></div><h2>Fechas clave</h2><div class='box'>"+fechas().map(k=>'<div class="row"><div><b>'+fmt(k[0])+"</b><br>"+esc(k[1])+"</div></div>").join("")+"</div><h2>Fecha por comunicar</h2><div class='box'>"+PEND.map(p=>'<div class="row"><div>'+esc(p)+"</div></div>").join("")+"</div><h2>Avisos</h2><div class='box mu'>"+D.avisos_generales.map(a=>"<p>"+esc(a)+"</p>").join("")+"</div>"},
 materias(){return '<h2>Asignaturas</h2><div class="grid">'+Object.keys(D.asignaturas).map(m=>{const l=T.filter(t=>t.m==m),p=l.filter(t=>!done[t.id]).length;return '<button class="mat" data-m="'+esc(m)+'"><b>'+esc(m)+"</b><span class='mu'>"+p+" pendientes de "+l.length+"</span></button>"}).join("")+"</div>"},
 tareas(){const l=T.filter(t=>filtro=="Todas"||t.m==filtro);return '<h2>Tareas</h2><select id="f" aria-label="Filtrar por materia">'+["Todas",...Object.keys(D.asignaturas)].map(m=>"<option"+(m==filtro?" selected":"")+">"+esc(m)+"</option>").join("")+'</select><div class="box">'+l.map(row).join("")+"</div>"},
 calendario(){return '<div class="scroll">'+cal(2026,11,"Diciembre 2026")+cal(2027,0,"Enero 2027")+'</div><p class="mu">Naranja: Química (5 de enero) y fin del año lectivo (8 de enero). Las demás fechas se agregan cuando los profesores las confirmen.</p>'},
@@ -76,11 +83,21 @@ ia(){return '<h2>ChatGPT</h2>'+pr(P1,"https://chatgpt.com","ChatGPT")+"<h2>Claud
 docs(){let n="";try{n=localStorage.getItem("jv-notas")||""}catch(e){}return '<h2>Enlaces</h2><a class="btn g" href="https://classroom.google.com/c/ODgzOTg0MzA1MTU0?cjc=jjzwo3w6" target="_blank" rel="noopener">Google Classroom: Emprendimiento y Gestión</a><a class="btn g" href="https://todoist.com/app" target="_blank" rel="noopener">Todoist: Tercer trimestre</a><h2>Notas</h2><textarea id="nt" rows="8" placeholder="Escribe aquí datos útiles: correos de profesores, fechas, recordatorios…">'+esc(n)+"</textarea>"}};
 function draw(){document.getElementById("m").innerHTML=V[tab]();
 document.getElementById("n").innerHTML=TABS.map(t=>'<button data-t="'+t[0]+'" aria-current="'+(t[0]==tab)+'"><span class="i">'+t[1]+"</span>"+t[2]+"</button>").join("");window.scrollTo(0,0)}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;draw();return}
+const guardarExtra=()=>{try{localStorage.setItem("jv-extra",JSON.stringify(extra));return true}catch(e){return false}};
+document.addEventListener("click",e=>{
+if(e.target.closest("[data-add]")){nueva="";tab="nueva";draw();return}
+if(e.target.closest("[data-save]")){const tx=document.getElementById("tx").value.trim();if(!tx){alert("Escribe o pega la tarea.");return}
+const f=document.getElementById("fe").value,t={id:"x-"+Date.now(),m:document.getElementById("mt").value,tarea:tx};if(f)t.entrega=f;
+extra.push(t);if(!guardarExtra()){extra.pop();alert("No se pudo guardar.");return}T.push(t);filtro="Todas";tab="tareas";draw();return}
+const h=e.target.closest("[data-help]");if(h){e.preventDefault();const t=T.find(x=>x.id==h.dataset.help),q="Explícame paso a paso cómo resolver esta tarea de "+t.m+", sin darme la respuesta final. Quiero entenderla y hacerla yo. Tarea: "+t.tarea;
+(navigator.clipboard?navigator.clipboard.writeText(q):Promise.reject()).then(()=>{h.textContent="Copiado. Pégalo en Claude o ChatGPT"}).catch(()=>prompt("Copia este texto:",q));return}
+const d=e.target.closest("[data-del]");if(d){e.preventDefault();if(confirm("¿Borrar esta tarea?")){extra=extra.filter(x=>x.id!=d.dataset.del);guardarExtra();T.splice(T.findIndex(x=>x.id==d.dataset.del),1);draw()}return}const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;draw();return}
 const m=e.target.closest("[data-m]");if(m){filtro=m.dataset.m;tab="tareas";draw()}});
 document.addEventListener("change",e=>{if(e.target.dataset.id){done[e.target.dataset.id]=e.target.checked;save();const y=scrollY;draw();scrollTo(0,y)}
 if(e.target.id=="f"){filtro=e.target.value;draw()}});
 document.addEventListener("input",e=>{if(e.target.id=="nt"){try{localStorage.setItem("jv-notas",e.target.value)}catch(x){}}});
+const q=new URLSearchParams(location.search),compartido=[q.get("title"),q.get("text"),q.get("url")].filter(Boolean).join("\n");
+if(compartido){nueva=compartido;tab="nueva";history.replaceState(null,"",location.pathname)}
 draw();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script></body></html>

@@ -41,6 +41,10 @@ select,textarea,.btn{width:100%;background:var(--pn);color:var(--tx);border:1px 
 .cal i{font-style:normal;color:var(--mu)}.cal div{padding:7px 0;border-radius:50%}
 .cal .k{background:var(--am);color:#000;font-weight:700}.cal .t{outline:1px solid var(--cy)}
 .scroll{overflow-x:auto}
+#hola{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px;text-align:center;overflow:auto}
+#hola .nucleo{flex:none;width:130px;height:130px;border-radius:50%;border:4px solid var(--c2);box-shadow:0 0 30px var(--c2),inset 0 0 30px var(--cy);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800;color:var(--cy)}
+#hola p{margin:0;max-width:340px;font-size:18px}#hola .btn{max-width:260px}
+@media (prefers-reduced-motion:no-preference){#hola .nucleo{animation:pulso 2s ease-in-out infinite}@keyframes pulso{50%{transform:scale(1.07);box-shadow:0 0 55px var(--c2),inset 0 0 40px var(--cy)}}}
 .acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.mini{background:none;color:var(--c2);border:1px solid var(--ln);border-radius:999px;padding:3px 12px;font:inherit;font-size:13px}
 .campo{width:100%;background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:10px;font:inherit}
 .row span{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -99,5 +103,11 @@ document.addEventListener("input",e=>{if(e.target.id=="nt"){try{localStorage.set
 const q=new URLSearchParams(location.search),compartido=[q.get("title"),q.get("text"),q.get("url")].filter(Boolean).join("\n");
 if(compartido){nueva=compartido;tab="nueva";history.replaceState(null,"",location.pathname)}
 draw();
+const SALUDO="Bienvenido de nuevo, señor. Jarvis está en línea y listo para asistirle. Todos los sistemas funcionan correctamente. ¿Qué desea hacer hoy?";
+let visto=false;try{visto=sessionStorage.getItem("jv-hola")}catch(e){}
+if(!compartido&&!visto){const o=document.createElement("div");o.id="hola";o.setAttribute("role","dialog");o.setAttribute("aria-label","Bienvenida");
+o.innerHTML='<div class="nucleo" aria-hidden="true">J</div><p>'+SALUDO+'</p><button class="btn">Iniciar</button>';document.body.appendChild(o);
+o.querySelector("button").onclick=()=>{try{sessionStorage.setItem("jv-hola","1")}catch(e){}
+try{const v=new SpeechSynthesisUtterance(SALUDO);v.lang="es-ES";v.pitch=.8;speechSynthesis.cancel();speechSynthesis.speak(v)}catch(e){}o.remove()}}
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script></body></html>

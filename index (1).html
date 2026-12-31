@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>JARVIS ACADÉMICO 1.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14102b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14102b;--pn:#1e1840;--ln:#3b3170;--tx:#f5f0ff;--mu:#b3a8dc;--cy:#ff8cc6;--c2:#6fe3ff;--am:#ffd166;--ok:#7be8b0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff4fa;--pn:#fff;--ln:#ecc9e2;--tx:#2b2150;--mu:#6b5f98;--cy:#c42a7c;--c2:#0a7fa6;--am:#9a5b00;--ok:#0b7a4b}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(circle at 12% -8%,rgba(255,140,198,.25),transparent 45%),radial-gradient(circle at 105% 18%,rgba(111,227,255,.16),transparent 40%),radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.3px);background-size:auto,auto,14px 14px;color:var(--tx);font:500 16px/1.45 "M PLUS Rounded 1c",system-ui,sans-serif;padding-bottom:84px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{padding:18px 18px 6px}h1{margin:0;font-size:23px;font-weight:800;background-image:linear-gradient(90deg,var(--cy),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+header p{margin:2px 0 0;color:var(--mu);font-size:14px}
+main{padding:8px 16px 16px;max-width:640px;margin:auto}
+h2{font-size:18px;font-weight:800;margin:20px 0 8px;border-left:4px solid var(--c2);padding-left:10px}
+.box{background:var(--pn);border:2px solid var(--ln);border-radius:18px;box-shadow:4px 4px 0 var(--ln);padding:14px;margin:12px 0}
+.ring{display:flex;align-items:center;gap:16px}
+.ring svg{flex:none;filter:drop-shadow(0 0 8px var(--cy))}
+.big{font-size:30px;font-weight:700;color:var(--cy)}
+.mu{color:var(--mu);font-size:14px}
+.row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--ln)}
+.row:first-child{border-top:0}
+.row input{width:22px;height:22px;margin-top:2px;accent-color:var(--cy);flex:none}
+.row.d span{text-decoration:line-through;color:var(--mu)}
+.chip{display:inline-block;font-size:12px;color:var(--cy);border:1px solid var(--ln);border-radius:999px;padding:1px 10px;margin-top:4px}
+.chip.w{color:var(--am)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mat{background:var(--pn);border:2px solid var(--ln);border-radius:18px;box-shadow:3px 3px 0 var(--ln);padding:12px;text-align:left;color:var(--tx);font:inherit;cursor:pointer}
+.mat b{display:block;font-size:15px}.mat:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--pn);border-top:1px solid var(--cy);padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
+nav button{flex:1;background:none;border:0;color:var(--mu);font:inherit;font-size:11px;padding:10px 0;cursor:pointer}
+nav button .i{display:block;font-size:19px}nav button[aria-current=true]{color:var(--cy)}
+select,textarea,.btn{width:100%;background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:10px;font:inherit}
+.btn{display:block;text-align:center;text-decoration:none;color:var(--bg);background-image:linear-gradient(90deg,var(--cy),var(--c2));font-weight:800;border:0;border-radius:999px;cursor:pointer;margin:8px 0}
+.btn.g{background:none;color:var(--cy);border:1px solid var(--cy)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:13px}
+.cal i{font-style:normal;color:var(--mu)}.cal div{padding:7px 0;border-radius:50%}
+.cal .k{background:var(--am);color:#000;font-weight:700}.cal .t{outline:1px solid var(--cy)}
+.scroll{overflow-x:auto}
+.acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.mini{background:none;color:var(--c2);border:1px solid var(--ln);border-radius:999px;padding:3px 12px;font:inherit;font-size:13px}
+.campo{width:100%;background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:10px;font:inherit}
+.row span{white-space:pre-wrap;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:no-preference){.ring circle.p{transition:stroke-dashoffset .6s}}
+</style></head><body>
+<header><h1>JARVIS ACADÉMICO 1.0</h1><p>Primero Ciencias B · Tercer trimestre</p></header>
+<main id="m"></main>
+<nav id="n"></nav>
+<script>
+const D={"proyecto": "JARVIS ACADÉMICO 1.0", "curso": "Primero Ciencias B", "trimestre": 3, "desde": "2026-11-19", "hasta_chat": "2026-12-18", "fin_ano_lectivo": "2027-01-08", "avisos_generales": ["Las clases están en modalidad no presencial por las lluvias; todo se hace en el cuaderno (no impreso).", "Archivar todas las actividades asincrónicas en una carpeta para revisión al volver a clases presenciales.", "Al enviar por correo, poner nombre, apellido y curso.", "El agasajo navideño del 23/12 fue suspendido."], "asignaturas": {"Lengua y Literatura": [{"enviada": "2026-11-25", "tarea": "Leer la siguiente página de “El baúl de las palabras” (se repite 26/11, 30/11, 9/12 y 15/12)", "entrega": "Al volver a clases presenciales"}, {"enviada": "2026-12-03", "tarea": "Actividad de la pág. 19 del libro de Lenguaje", "nota": "La profesora avisó el 7/12 que varios no la presentaron"}, {"enviada": "2026-12-09", "tarea": "Trabajo grupal “Lluvia de ideas”", "entrega": "En presencial"}, {"enviada": "2026-12-10", "tarea": "Tarea asincrónica individual “Lluvia de ideas” (Word)", "entrega": "Al volver a clases presenciales"}], "Historia": [{"enviada": "2026-11-25", "tarea": "Hoja de trabajo de Historia (PDF)"}, {"enviada": "2026-11-27", "tarea": "Guía de estudios de Historia sincrónica y asincrónica (PDF)"}, {"enviada": "2026-12-09", "tarea": "Hojas de trabajo en clases + lectura “Arquitectura y astronomía en las culturas precolombinas”"}, {"enviada": "2026-12-14", "tarea": "Mapa mental: La conquista europea a países de América Latina"}, {"enviada": "2026-12-16", "tarea": "Matriz ficha de evidencias de actividades de Historia"}], "Filosofía": [{"enviada": "2026-11-25", "tarea": "Terminar la evaluación formativa hecha en el aula"}, {"enviada": "2026-11-30", "tarea": "Reunión Zoom de Filosofía, 7:00 a. m.", "nota": "Ya pasó"}, {"enviada": "2026-12-09", "tarea": "Evaluación formativa pág. 179"}, {"enviada": "2026-12-14", "tarea": "Evaluación formativa pág. 183 (la respuesta de la pregunta 8 está en el video)"}, {"enviada": "2026-12-16", "tarea": "Portafolio con carátula con todas las evaluaciones formativas de las págs. 164 a 183", "entrega": "Fecha que indiquen las autoridades", "nota": "Es la única calificación del tercer trimestre"}], "Matemáticas": [{"enviada": "2026-11-25", "tarea": "Actividad asincrónica en el cuaderno de matemáticas (imagen)"}, {"enviada": "2026-11-26", "tarea": "Ejercicios de operaciones con vectores (Word)"}, {"enviada": "2026-12-17", "tarea": "Proyecto disciplinar del Área de Matemática (Word)"}], "Física": [{"enviada": "2026-11-25", "tarea": "Ejercicios propuestos de MRU (PDF)", "nota": "Materia probable, confirmar"}, {"enviada": "2026-11-27", "tarea": "Trabajo asincrónico del viernes 27 (PDF)", "nota": "Materia probable, confirmar"}, {"enviada": "2026-11-30", "tarea": "Actividad de Física del lunes 30 (reenviada el 4/12)"}, {"enviada": "2026-12-09", "tarea": "Actividad de Física del miércoles 9"}, {"enviada": "2026-12-14", "tarea": "Actividad de Física del lunes 14"}, {"enviada": "2026-12-16", "tarea": "Actividad de Física del miércoles 16"}], "Química": [{"enviada": "2026-11-27", "tarea": "Actividad “Historia de la Tabla Periódica” (PDF)"}, {"enviada": "2026-12-04", "tarea": "Guía de configuración electrónica"}, {"enviada": "2026-12-15", "tarea": "Guía asincrónica de configuración electrónica"}, {"enviada": "2026-12-16", "tarea": "Actividad en clase: configuración electrónica, números cuánticos y espín", "entrega": "2027-01-05", "nota": "Todo en el cuaderno"}], "Biología": [{"enviada": "2026-11-27", "tarea": "Laboratorio casero, pág. 147"}, {"enviada": "2026-12-09", "tarea": "Evaluación formativa págs. 153 a 157"}, {"enviada": "2026-12-10", "tarea": "Evaluación sumativa págs. 164-165 y estudiar para una lección en presencial"}, {"enviada": "2026-12-17", "tarea": "Tener todas las actividades completas", "entrega": "Fecha por comunicar", "nota": "Con eso se calcula la nota del tercer trimestre"}], "Educación para la Ciudadanía": [{"enviada": "2026-11-27", "tarea": "Pág. 82, preguntas del literal 3 (individual)"}, {"enviada": "2026-12-04", "tarea": "Evaluación formativa pág. 130, literales 1 al 8"}, {"enviada": "2026-12-10", "tarea": "Actividad asincrónica de Ciudadanía (Word)", "entrega": "Al volver a clases presenciales", "nota": "Si hay internet, enviar un PDF con todas las actividades por correo"}, {"enviada": "2026-12-16", "tarea": "Cierre de trimestre de Ciudadanía (Word)", "nota": "Si ya lo entregaste en físico, no hace falta reenviarlo"}], "Inglés": [{"enviada": "2026-11-30", "tarea": "Copiar correctamente las oraciones en el cuaderno"}, {"enviada": "2026-12-14", "tarea": "Investigar el significado del vocabulario y repetir cada palabra 5 veces en el cuaderno"}, {"enviada": "2026-12-15", "tarea": "Ver el video de gramática y tomar apuntes en el cuaderno de inglés", "entrega": "Al volver a clases presenciales"}], "Educación Cultural y Artística": [{"enviada": "2026-11-30", "tarea": "Actividad de ECA (Word)"}, {"enviada": "2026-12-14", "tarea": "Actividades y talleres para clases asincrónicas"}, {"enviada": "2026-12-18", "tarea": "Presentación final de actividades de ECA (Word)"}], "Emprendimiento y Gestión": [{"enviada": "2026-12-15", "tarea": "Actividad del 14/12 (PDF)"}, {"enviada": "2026-12-17", "tarea": "Portafolio 2026", "entrega": "Fecha en Google Classroom", "nota": "La matriz y la rúbrica están en Classroom"}], "Educación Física": [{"enviada": "2026-12-15", "tarea": "Practicar en casa la gimnasia con bastón (video)", "nota": "Se practica en la institución al volver"}], "Por confirmar materia": [{"enviada": "2026-11-26", "tarea": "Evaluación formativa pág. 149"}, {"enviada": "2026-11-30", "tarea": "Asincrónico del 30-11-2026 (Word)"}, {"enviada": "2026-12-15", "tarea": "Refuerzo #1 Primero BGU (Word)"}, {"enviada": "2026-12-18", "tarea": "Dos videos de YouTube que la profesora pidió observar"}]}};
+const TABS=[["inicio","◎","Inicio"],["materias","▦","Materias"],["tareas","✓","Tareas"],["calendario","▤","Fechas"],["ia","✦","IA"],["docs","❒","Docs"]];
+const KEY=[["2027-01-05","Química: entrega de la actividad de configuración electrónica"],["2027-01-08","Fin del año lectivo"]];
+const PEND=["Filosofía: portafolio (único puntaje del trimestre), fecha por comunicar","Biología: recepción de actividades, fecha por comunicar","Emprendimiento y Gestión: portafolio en Classroom"];
+const T=[];Object.entries(D.asignaturas).forEach(([m,ts],a)=>ts.forEach((t,i)=>{if(!/Zoom/.test(t.tarea))T.push({id:a+"-"+i,m,...t})}));
+let done={},tab="inicio",filtro="Todas",nueva=null,extra=[];
+try{extra=JSON.parse(localStorage.getItem("jv-extra")||"[]")}catch(e){}
+T.push(...extra);
+try{done=JSON.parse(localStorage.getItem("jv-done")||"{}")}catch(e){}
+try{document.getElementById("notas")}catch(e){}
+const fechas=()=>KEY.concat(extra.filter(t=>t.entrega&&!done[t.id]).map(t=>[t.entrega,t.m+": "+t.tarea.slice(0,80)])).sort((a,b)=>a[0].localeCompare(b[0]));
+const save=()=>{try{localStorage.setItem("jv-done",JSON.stringify(done))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=d=>{const[y,m,x]=d.split("-");return+x+"/"+ +m+"/"+y};
+function row(t){const n=[];if(t.entrega)n.push('<span class="chip w">Entrega: '+esc(/^\d{4}-/.test(t.entrega)?fmt(t.entrega):t.entrega)+"</span>");
+return '<label class="row'+(done[t.id]?" d":"")+'"><input type="checkbox" data-id="'+t.id+'"'+(done[t.id]?" checked":"")+'><div><span>'+esc(t.tarea)+'</span><br><span class="chip">'+esc(t.m)+"</span> "+n.join("")+(t.nota?'<div class="mu">'+esc(t.nota)+"</div>":"")+'<div class="acc"><button class="mini" data-help="'+t.id+'">Ayúdame</button>'+(t.id[0]=="x"?'<button class="mini" data-del="'+t.id+'">Borrar</button>':"")+"</div></div></label>"}
+function ring(){const h=T.filter(t=>done[t.id]).length,p=T.length?h/T.length:0,c=2*Math.PI*44;
+return '<svg width="110" height="110" viewBox="0 0 110 110" role="img" aria-label="'+h+" de "+T.length+' tareas hechas"><circle cx="55" cy="55" r="44" fill="none" stroke="var(--ln)" stroke-width="8"/><circle class="p" cx="55" cy="55" r="44" fill="none" stroke="var(--cy)" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+c*(1-p)+'" transform="rotate(-90 55 55)"/><text x="55" y="62" text-anchor="middle" fill="var(--cy)" font-size="22" font-weight="700">'+Math.round(p*100)+'%</text></svg>'}
+function cal(y,mo,name){const f=(new Date(y,mo,1).getDay()+6)%7,n=new Date(y,mo+1,0).getDate(),td=new Date();let h='<h2>'+name+'</h2><div class="cal">'+["L","M","M","J","V","S","D"].map(x=>"<i>"+x+"</i>").join("");
+for(let i=0;i<f;i++)h+="<div></div>";for(let d=1;d<=n;d++){const iso=y+"-"+String(mo+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),k=fechas().some(x=>x[0]==iso),t=td.getFullYear()==y&&td.getMonth()==mo&&td.getDate()==d;h+='<div class="'+(k?"k ":"")+(t?"t":"")+'">'+d+"</div>"}return h+"</div>"}
+const P1=["Explícame paso a paso cómo resolver esta tarea, sin darme la respuesta final. Quiero entenderla y hacerla yo. Tarea: [pega aquí]","Hazme un resumen simple de este tema y 5 preguntas para practicar: [tema]","Revisa mi respuesta y dime qué mejorar: [pega tu trabajo]"];
+const P2=["Lee este documento de mi profesor y dime qué actividades pide, con fechas y materia.","Compara mi respuesta con lo que pide la guía y señala qué falta.","Convierte estos apuntes en un esquema para estudiar."];
+const pr=(a,u,n)=>'<a class="btn" href="'+u+'" target="_blank" rel="noopener">Abrir '+n+"</a>"+a.map(p=>'<div class="box">'+esc(p)+'</div>').join("")+'<p class="mu">Mantén presionado el texto para copiarlo y pégalo en '+n+".</p>";
+const V={
+nueva(){return '<h2>Nueva tarea</h2><textarea id="tx" rows="7" aria-label="Tarea" placeholder="Pega aquí el mensaje">'+esc(nueva)+'</textarea><h2>Materia</h2><select id="mt" aria-label="Materia">'+Object.keys(D.asignaturas).map(m=>"<option"+(m=="Por confirmar materia"?" selected":"")+">"+esc(m)+"</option>").join("")+'</select><h2>Fecha de entrega (opcional)</h2><input type="date" id="fe" class="campo" aria-label="Fecha de entrega"><button class="btn" data-save>Guardar</button><button class="btn g" data-t="inicio">Cancelar</button>'},
+inicio(){const pen=T.filter(t=>!done[t.id]);return '<button class="btn" data-add>+ Pegar tarea</button><div class="box ring">'+ring()+'<div><div class="big">'+pen.length+'</div><div>tareas pendientes</div><div class="mu">de '+T.length+" del tercer trimestre</div></div></div><h2>Fechas clave</h2><div class='box'>"+fechas().map(k=>'<div class="row"><div><b>'+fmt(k[0])+"</b><br>"+esc(k[1])+"</div></div>").join("")+"</div><h2>Fecha por comunicar</h2><div class='box'>"+PEND.map(p=>'<div class="row"><div>'+esc(p)+"</div></div>").join("")+"</div><h2>Avisos</h2><div class='box mu'>"+D.avisos_generales.map(a=>"<p>"+esc(a)+"</p>").join("")+"</div>"},
+materias(){return '<h2>Asignaturas</h2><div class="grid">'+Object.keys(D.asignaturas).map(m=>{const l=T.filter(t=>t.m==m),p=l.filter(t=>!done[t.id]).length;return '<button class="mat" data-m="'+esc(m)+'"><b>'+esc(m)+"</b><span class='mu'>"+p+" pendientes de "+l.length+"</span></button>"}).join("")+"</div>"},
+tareas(){const l=T.filter(t=>filtro=="Todas"||t.m==filtro);return '<h2>Tareas</h2><select id="f" aria-label="Filtrar por materia">'+["Todas",...Object.keys(D.asignaturas)].map(m=>"<option"+(m==filtro?" selected":"")+">"+esc(m)+"</option>").join("")+'</select><div class="box">'+l.map(row).join("")+"</div>"},
+calendario(){return '<div class="scroll">'+cal(2026,11,"Diciembre 2026")+cal(2027,0,"Enero 2027")+'</div><p class="mu">Naranja: Química (5 de enero) y fin del año lectivo (8 de enero). Las demás fechas se agregan cuando los profesores las confirmen.</p>'},
+ia(){return '<h2>ChatGPT</h2>'+pr(P1,"https://chatgpt.com","ChatGPT")+"<h2>Claude</h2>"+pr(P2,"https://claude.ai","Claude")},
+docs(){let n="";try{n=localStorage.getItem("jv-notas")||""}catch(e){}return '<h2>Enlaces</h2><a class="btn g" href="https://classroom.google.com/c/ODgzOTg0MzA1MTU0?cjc=jjzwo3w6" target="_blank" rel="noopener">Google Classroom: Emprendimiento y Gestión</a><a class="btn g" href="https://todoist.com/app" target="_blank" rel="noopener">Todoist: Tercer trimestre</a><h2>Notas</h2><textarea id="nt" rows="8" placeholder="Escribe aquí datos útiles: correos de profesores, fechas, recordatorios…">'+esc(n)+"</textarea>"}};
+function draw(){document.getElementById("m").innerHTML=V[tab]();
+document.getElementById("n").innerHTML=TABS.map(t=>'<button data-t="'+t[0]+'" aria-current="'+(t[0]==tab)+'"><span class="i">'+t[1]+"</span>"+t[2]+"</button>").join("");window.scrollTo(0,0)}
+const guardarExtra=()=>{try{localStorage.setItem("jv-extra",JSON.stringify(extra));return true}catch(e){return false}};
+document.addEventListener("click",e=>{
+if(e.target.closest("[data-add]")){nueva="";tab="nueva";draw();return}
+if(e.target.closest("[data-save]")){const tx=document.getElementById("tx").value.trim();if(!tx){alert("Escribe o pega la tarea.");return}
+const f=document.getElementById("fe").value,t={id:"x-"+Date.now(),m:document.getElementById("mt").value,tarea:tx};if(f)t.entrega=f;
+extra.push(t);if(!guardarExtra()){extra.pop();alert("No se pudo guardar.");return}T.push(t);filtro="Todas";tab="tareas";draw();return}
+const h=e.target.closest("[data-help]");if(h){e.preventDefault();const t=T.find(x=>x.id==h.dataset.help),q="Explícame paso a paso cómo resolver esta tarea de "+t.m+", sin darme la respuesta final. Quiero entenderla y hacerla yo. Tarea: "+t.tarea;
+(navigator.clipboard?navigator.clipboard.writeText(q):Promise.reject()).then(()=>{h.textContent="Copiado. Pégalo en Claude o ChatGPT"}).catch(()=>prompt("Copia este texto:",q));return}
+const d=e.target.closest("[data-del]");if(d){e.preventDefault();if(confirm("¿Borrar esta tarea?")){extra=extra.filter(x=>x.id!=d.dataset.del);guardarExtra();T.splice(T.findIndex(x=>x.id==d.dataset.del),1);draw()}return}const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;draw();return}
+const m=e.target.closest("[data-m]");if(m){filtro=m.dataset.m;tab="tareas";draw()}});
+document.addEventListener("change",e=>{if(e.target.dataset.id){done[e.target.dataset.id]=e.target.checked;save();const y=scrollY;draw();scrollTo(0,y)}
+if(e.target.id=="f"){filtro=e.target.value;draw()}});
+document.addEventListener("input",e=>{if(e.target.id=="nt"){try{localStorage.setItem("jv-notas",e.target.value)}catch(x){}}});
+const q=new URLSearchParams(location.search),compartido=[q.get("title"),q.get("text"),q.get("url")].filter(Boolean).join("\n");
+if(compartido){nueva=compartido;tab="nueva";history.replaceState(null,"",location.pathname)}
+draw();
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>
